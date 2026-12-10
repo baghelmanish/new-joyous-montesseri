@@ -6708,3 +6708,123 @@ body.jm-homepage { margin-top: 0; padding-top: 0 !important; }
 
 
 
+/* =========================================
+   Promotional Marquee Banner (After Hero)
+   ========================================= */
+.jm-promo-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0A3260 0%, #0063bf 50%, #0A3260 100%);
+  border-top: 3px solid #ff942b;
+  border-bottom: 3px solid #ff942b;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  padding: 13px 0;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(10, 50, 96, 0.14);
+}
+
+.jm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: jmMarqueeScroll 28s linear infinite;
+}
+
+.jm-promo-marquee:hover .jm-marquee-track,
+.jm-promo-marquee:focus-within .jm-marquee-track {
+  animation-play-state: paused;
+}
+
+.jm-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jm-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 0 18px;
+}
+
+.jm-marquee-item strong {
+  color: #ffab4b;
+  font-weight: 800;
+  font-size: 1.08rem;
+}
+
+.jm-marquee-badge {
+  background-color: #ff8f27;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.jm-marquee-cta {
+  color: #ffffff;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #ffab4b;
+  white-space: nowrap;
+  padding: 0 12px;
+  transition: color 0.2s ease;
+}
+
+.jm-marquee-cta:hover {
+  color: #ffab4b;
+}
+
+.jm-marquee-dot {
+  color: #ffab4b;
+  font-size: 0.95rem;
+  padding: 0 10px;
+  user-select: none;
+}
+
+@keyframes jmMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .jm-promo-marquee {
+    padding: 10px 0;
+  }
+  .jm-marquee-item {
+    font-size: 0.92rem;
+    padding: 0 12px;
+  }
+  .jm-marquee-item strong {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-marquee-track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .jm-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
