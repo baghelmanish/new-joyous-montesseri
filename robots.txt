@@ -1,20 +1,23 @@
 User-agent: *
 Allow: /
 
-# Block WordPress admin and system directories
-Disallow: /wp-admin/
-Allow: /wp-admin/admin-ajax.php
-Disallow: /wp-includes/
-Disallow: /wp-content/plugins/
-Disallow: /wp-content/cache/
-Disallow: /wp-json/
-Disallow: /xmlrpc.php
-Disallow: /trackback/
+# Block WordPress admin and system directories under /blog/
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-includes/
+Disallow: /blog/wp-content/plugins/
+Disallow: /blog/wp-content/cache/
+Disallow: /blog/wp-json/
+Disallow: /blog/xmlrpc.php
+Disallow: /blog/trackback/
 Disallow: /cgi-bin/
 
 # Block internal search and query parameters to prevent duplicate content
 Disallow: /?s=
 Disallow: /search/
+Disallow: /blog/?s=
+Disallow: /blog/search/
 
-# Sitemap location
+# Sitemap locations
 Sitemap: https://joyousmontessori.com/sitemap.xml
+Sitemap: https://joyousmontessori.com/blog/sitemap.xml
