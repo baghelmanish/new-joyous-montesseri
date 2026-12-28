@@ -778,5 +778,75 @@
   </script>
 
   <script src="script.js?v=3.2"></script>
+  <script>
+  // Job search filter that works with the redesigned job cards
+  (function () {
+    function field(box, cls) {
+      var el = box.querySelector('.' + cls);
+      if (!el) return null;
+      return el.matches('input, select') ? el : el.querySelector('input, select');
+    }
+    function value(el) {
+      if (!el) return '';
+      var v = el.value.trim();
+      // Treat the box's built-in hint text as an empty search
+      var hints = [el.defaultValue, el.dataset.initial, el.placeholder, el.title];
+      var isHint = hints.some(function (h) { return h && h.trim() === v; });
+      return isHint ? '' : v.toLowerCase();
+    }
+    // Remember what each box contains before anyone types in it
+    var tries = 0;
+    var timer = setInterval(function () {
+      var box = document.querySelector('.rec-what-where');
+      if (box) {
+        ['searchWhat', 'searchWhere'].forEach(function (cls) {
+          var el = field(box, cls);
+          if (el && el.dataset.initial === undefined) el.dataset.initial = el.value;
+        });
+      }
+      if (box || ++tries > 100) clearInterval(timer);
+    }, 100);
+    function text(card, selector) {
+      var el = card.querySelector(selector);
+      return el ? el.textContent.toLowerCase() : '';
+    }
+    function filterJobs() {
+      var box = document.querySelector('.rec-what-where');
+      if (!box) return;
+      var what = value(field(box, 'searchWhat'));
+      var where = value(field(box, 'searchWhere'));
+      var shown = 0, total = 0;
+      document.querySelectorAll('.jm-job-card-inner').forEach(function (inner) {
+        var card = inner.parentNode;
+        var match = text(card, '.jm-job-card-inner').indexOf(what) > -1 &&
+                    text(card, '.jm-job-location').indexOf(where) > -1;
+        card.style.setProperty('display', match ? 'block' : 'none', 'important');
+        total++;
+        if (match) shown++;
+      });
+      var msg = document.getElementById('jmNoJobs');
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.id = 'jmNoJobs';
+        msg.textContent = 'No openings match your search.';
+        box.insertAdjacentElement('afterend', msg);
+      }
+      msg.style.display = total && !shown ? 'block' : 'none';
+    }
+    // Capture phase, so this runs in place of the widget's own search handlers
+    ['click', 'input', 'change', 'keydown', 'keyup', 'keypress', 'submit'].forEach(function (type) {
+      window.addEventListener(type, function (e) {
+        var t = e.target;
+        if (!t.closest || !t.closest('.rec-what-where')) return;
+        e.stopImmediatePropagation();
+        if (type === 'submit' || (type === 'keydown' && e.key === 'Enter') ||
+            (type === 'click' && t.closest('.searchButton'))) e.preventDefault();
+        // A click only filters when it is on the Search button
+        if (type === 'click' && !t.closest('.searchButton')) return;
+        filterJobs();
+      }, true);
+    });
+  })();
+  </script>
 </body>
 </html>
