@@ -6796,6 +6796,14 @@ body.jm-homepage { margin-top: 0; padding-top: 0 !important; }
   user-select: none;
 }
 
+.jm-marquee-or {
+  color: #ffab4b;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: none;
+  white-space: nowrap;
+  padding: 0 4px;
+}
 @keyframes jmMarqueeScroll {
   0% {
     transform: translateX(0);
