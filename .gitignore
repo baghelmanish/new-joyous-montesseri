@@ -10,3 +10,5 @@ Desktop.ini
 .temp/
 .tmp/
 unused_images_backup/
+
+.htaccess
