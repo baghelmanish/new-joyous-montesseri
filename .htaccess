@@ -107,3 +107,6 @@ ExpiresByType text/css "access plus 1 month"
 ExpiresByType application/javascript "access plus 1 month"
 ExpiresByType video/mp4 "access plus 1 year"
 </IfModule>
+
+# Redirect old annual calendar URL to new calendar URL
+Redirect 301 /annual-calendar-2025-26 https://joyousmontessori.com/annual-calendar-2026-2027
