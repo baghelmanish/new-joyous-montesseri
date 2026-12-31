@@ -118,7 +118,89 @@
       display: block;
       transition: height 0.25s ease;
     }
+    .enroll-offer-choice {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.6rem;
+      max-width: 580px;
+      margin: 0 0 0.75rem;
+    }
 
+    .enroll-offer-choice-card {
+      min-height: 92px;
+      padding: 0.85rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .enroll-offer-choice-card strong {
+      color: #FCD34D;
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .enroll-offer-choice-card span {
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .enroll-offer-terms {
+      margin: 0 0 1rem;
+    }
+
+    .enroll-offer-terms h3 {
+      margin: 0 0 0.4rem;
+      color: #FCD34D;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .enroll-offer-terms ul {
+      list-style: disc outside;
+      margin: 0;
+      padding-left: 1.25rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .enroll-offer-terms li + li {
+      margin-top: 0.35rem;
+    }
+    .enroll-offer-or {
+      display: inline-block;
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      background: #F59E0B;
+      color: #1E293B;
+      font-size: 0.85rem;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .enroll-virtual-tour-btn {
+      background: #FFFFFF;
+      color: #0A3260;
+      border-color: #FFFFFF;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .enroll-virtual-tour-btn:hover,
+    .enroll-virtual-tour-btn:focus-visible {
+      box-shadow: 0 8px 24px rgba(232, 108, 40, 0.35);
+      transform: translateY(-2px);
+    }
     @media (max-width: 900px) {
       .enroll-top-grid {
         grid-template-columns: 1fr !important;
@@ -183,6 +265,23 @@
         box-sizing: border-box;
       }
 
+      .enroll-offer-choice {
+        gap: 0.35rem;
+      }
+
+      .enroll-offer-choice-card {
+        min-height: 82px;
+        padding: 0.7rem 0.45rem;
+      }
+
+      .enroll-offer-choice-card span {
+        font-size: 0.8rem;
+      }
+
+      .enroll-offer-or {
+        padding: 0.25rem 0.4rem;
+        font-size: 0.78rem;
+      }
       .enroll-form-card {
         padding: 1rem 0.85rem 1rem !important;
       }
@@ -447,11 +546,12 @@
           </a>
         </div>
 
-        <!-- Section 1: About Joyous Montessori + Official Admission Form -->
+<!--
+         Section 1: About Joyous Montessori + Official Admission Form
         <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: stretch;"
           class="enroll-top-grid">
 
-          <!-- Left: About Details -->
+           Left: About Details
           <article class="content-card enroll-about-card"
             style="padding: 2.5rem; display: flex; flex-direction: column; gap: 1.35rem;">
             <div class="section-tag" style="align-self: flex-start;">ABOUT JOYOUS MONTESSORI</div>
@@ -484,14 +584,99 @@
             </div>
           </article>
 
-          <!-- Right: Admission Form Embed -->
-          <article class="content-card enroll-form-card" style="padding: 1.25rem 1.25rem 1rem;">
+           Right: Admission Form Embed
+           The original top admission form is commented out; the final form has been moved here.
+
+<article class="content-card enroll-form-card" style="padding: 1.25rem 1.25rem 1rem;">
             <div style="width: 100%; border-radius: 12px; overflow: hidden; background: #FAFBFD;">
               <iframe class="enroll-zoho-iframe" aria-label='Admission Form' frameborder="0" scrolling="auto"
                 src='https://forms.zohopublic.com/joyousmontessori/form/AdmissionForm/formperma/6NkcrR9PWDPi5K09XWSDxS3nFFQVjaR7ubG-ALkdvs0'></iframe>
             </div>
           </article>
 
+<article class="content-card enroll-form-card" style="padding: 1.25rem 1.25rem 1rem;">
+  <div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; padding: 1.5rem 1.25rem 0.75rem; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+    <h3 style="color: var(--navy); font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.75rem;">
+      Reserve Your Child's Spot
+    </h3>
+    <iframe class="enroll-zoho-iframe-2" aria-label='Admission Form' frameborder="0" scrolling="auto"
+      src='https://forms.zohopublic.com/joyousmontessori/form/AdmissionForm/formperma/6NkcrR9PWDPi5K09XWSDxS3nFFQVjaR7ubG-ALkdvs0'></iframe>
+  </div>
+</article>
+
+        </div>
+
+-->
+
+        <!-- Section 1: Promotion Call to Action (20% Off + Form) -->
+        <div class="content-card"
+          style="padding: 2.75rem; background: linear-gradient(135deg, #0A3260, #0063bf); color: #FFFFFF; border-radius: 20px; box-shadow: 0 10px 30px rgba(10, 50, 96, 0.2);">
+          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: start;"
+            class="enroll-promo-grid">
+            <div>
+              <div
+                style="display: inline-block; background: #F59E0B; color: #1E293B; font-weight: 800; font-size: 1.25rem; padding: 0.4rem 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                GET 20% OR 50% OFF
+              </div>
+              <div class="enroll-offer-choice" role="group" aria-label="Tuition discount options">
+                <div class="enroll-offer-choice-card">
+                  <strong>20% OFF</strong>
+                  <span>on Your First Month</span>
+                </div>
+                <span class="enroll-offer-or">or</span>
+                <div class="enroll-offer-choice-card">
+                  <strong>50% OFF</strong>
+                  <span>on Your Second Month</span>
+                </div>
+              </div>
+              <div class="enroll-offer-terms">
+                <h3>Terms &amp; Conditions</h3>
+                <ul>
+                  <li>Offers are 20% off the first month's tuition or 50% off the second month's tuition, for new, full-time enrollments only.</li>
+                  <li>Enroll by March 31, 2027. Only one offer applies per child, and it cannot be combined with other offers.</li>
+                  <li>Subject to seat availability. Joyous Montessori may change or end these offers at any time.</li>
+                </ul>
+              </div>
+              <p style="color: rgba(255,255,255,0.92); font-size: 1.05rem; line-height: 1.75; margin: 0 0 1.25rem;">
+                At Joyous Montessori, we motivate each child to explore his or her full potential.<br>
+                Montessori Daycare for Ages 6 Weeks to 6 Years.
+              </p>
+              <div
+                style="background: rgba(255,255,255,0.12); padding: 1rem 1.25rem; border-radius: 10px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.2);">
+                <div style="font-weight: 800; font-size: 1.1rem; margin-bottom: 0.25rem;">Joyous Montessori Keller</div>
+                <div style="font-size: 0.95rem;"><a href="https://maps.google.com/?q=1685+Keller+Pkwy+Keller+TX+76248"
+                    target="_blank" rel="noopener" style="color: rgba(255,255,255,0.9); text-decoration: none;">📍 1685
+                    Keller Pkwy, Keller, TX 76248</a>
+                </div>
+              </div>
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="https://bookings.joyousmontessori.com/#/schedule-a-tour" target="_blank" rel="noopener"
+                  class="btn btn-secondary"
+                  style="font-weight: 700; background: #F59E0B; color: #1E293B; border-color: #F59E0B;">
+                  Schedule a Tour
+                </a>
+                <a href="tel:+18174316661" class="btn btn-outline-white" style="font-weight: 700;">
+                  📞 Call (817) 431-6661
+                </a>
+                <a href="about-us.html#virtual-tour" class="btn btn-outline-white enroll-virtual-tour-btn" style="font-weight: 700;">
+                  Take a Virtual Tour →
+                </a>
+              </div>
+              <p style="margin-top: 1rem; font-size: 0.95rem; color: rgba(255,255,255,0.8);">
+                Hurry, limited seats available. Fill out the form or Call (817) 431-6661
+              </p>
+            </div>
+            <!-- Embedded Form in Card -->
+            <div
+              style="background: #FFFFFF; border-radius: 14px; overflow: hidden; padding: 1.5rem 1.25rem 0.75rem; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+              <h3
+                style="color: var(--navy); font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.75rem;">
+                Reserve Your Child's Spot
+              </h3>
+              <iframe class="enroll-zoho-iframe-2" aria-label='Admission Form' frameborder="0" scrolling="auto"
+                src='https://forms.zohopublic.com/joyousmontessori/form/AdmissionForm/formperma/6NkcrR9PWDPi5K09XWSDxS3nFFQVjaR7ubG-ALkdvs0'></iframe>
+            </div>
+          </div>
         </div>
 
         <!-- Section 2: Why Choose Joyous Montessori -->
@@ -847,62 +1032,6 @@
             <a href="parents-say.html" class="btn btn-outline" style="font-weight: 700; padding: 0.75rem 1.75rem;">
               READ ALL REVIEWS →
             </a>
-          </div>
-        </div>
-
-        <!-- Section 6: Promotion Call to Action (20% Off + Form) -->
-        <div class="content-card"
-          style="padding: 2.75rem; background: linear-gradient(135deg, #0A3260, #0063bf); color: #FFFFFF; border-radius: 20px; box-shadow: 0 10px 30px rgba(10, 50, 96, 0.2);">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: start;"
-            class="enroll-promo-grid">
-            <div>
-              <div
-                style="display: inline-block; background: #F59E0B; color: #1E293B; font-weight: 800; font-size: 1.25rem; padding: 0.4rem 1rem; border-radius: 8px; margin-bottom: 1rem;">
-                GET 20% OFF
-              </div>
-              <h2 style="color: #FFFFFF; font-size: 2.2rem; font-weight: 800; line-height: 1.25; margin: 0 0 0.75rem;">
-                On First Month Tuition Fees*
-              </h2>
-              <p style="color: #FCD34D; font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem;">
-                (for fulltime only)
-              </p>
-              <p style="color: rgba(255,255,255,0.92); font-size: 1.05rem; line-height: 1.75; margin: 0 0 1.25rem;">
-                At Joyous Montessori, we motivate each child to explore his or her full potential.<br>
-                Montessori Daycare for Ages 6 Weeks to 6 Years.
-              </p>
-              <div
-                style="background: rgba(255,255,255,0.12); padding: 1rem 1.25rem; border-radius: 10px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.2);">
-                <div style="font-weight: 800; font-size: 1.1rem; margin-bottom: 0.25rem;">Joyous Montessori Keller</div>
-                <div style="font-size: 0.95rem;"><a href="https://maps.google.com/?q=1685+Keller+Pkwy+Keller+TX+76248"
-                    target="_blank" rel="noopener" style="color: rgba(255,255,255,0.9); text-decoration: none;">📍 1685
-                    Keller Pkwy, Keller, TX 76248</a>
-                </div>
-              </div>
-              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="https://bookings.joyousmontessori.com/#/schedule-a-tour" target="_blank" rel="noopener"
-                  class="btn btn-secondary"
-                  style="font-weight: 700; background: #F59E0B; color: #1E293B; border-color: #F59E0B;">
-                  Schedule a Tour
-                </a>
-                <a href="tel:+18174316661" class="btn btn-outline-white" style="font-weight: 700;">
-                  📞 Call (817) 431-6661
-                </a>
-              </div>
-              <p style="margin-top: 1rem; font-size: 0.95rem; color: rgba(255,255,255,0.8);">
-                Hurry, limited seats available. Fill out the form or Call (817) 431-6661
-              </p>
-            </div>
-
-            <!-- Embedded Form in Card -->
-            <div
-              style="background: #FFFFFF; border-radius: 14px; overflow: hidden; padding: 1.5rem 1.25rem 0.75rem; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
-              <h3
-                style="color: var(--navy); font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.75rem;">
-                Reserve Your Child's Spot
-              </h3>
-              <iframe class="enroll-zoho-iframe-2" aria-label='Admission Form' frameborder="0" scrolling="auto"
-                src='https://forms.zohopublic.com/joyousmontessori/form/AdmissionForm/formperma/6NkcrR9PWDPi5K09XWSDxS3nFFQVjaR7ubG-ALkdvs0'></iframe>
-            </div>
           </div>
         </div>
 
